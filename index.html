@@ -757,31 +757,31 @@
 <div class="app">
   <!-- STICKY TOP -->
   <div class="sticky-top">
-    <!-- 1. Header with Single Flag + Country Pull-Down Menu -->
+    <!-- 1. Header with Single Flag + Country Pull-Down Menu (Alphabetical) -->
     <div class="header">
       <div class="brand">
         <div class="flag" id="flagContainer"></div>
         <div class="country-select-wrap">
           <select id="countrySelector" class="country-select" onchange="switchCountry(this.value)">
-            <option value="MYR">Malaysia (MYR RM)</option>
-            <option value="JPY">Japan (JPY ¥)</option>
-            <option value="SGD">Singapore (SGD S$)</option>
-            <option value="THB">Thailand (THB ฿)</option>
-            <option value="LAK">Laos (LAK ₭)</option>
-            <option value="VND">Vietnam (VND ₫)</option>
+            <option value="AUD">Australia (AUD A$)</option>
             <option value="KHR">Cambodia (KHR ៛)</option>
-            <option value="IDR">Indonesia (IDR Rp)</option>
             <option value="CNY">China (CNY ¥)</option>
             <option value="INR">India (INR ₹)</option>
-            <option value="NPR">Nepal (NPR Rs)</option>
-            <option value="LKR">Sri Lanka (LKR Rs)</option>
+            <option value="IDR">Indonesia (IDR Rp)</option>
+            <option value="JPY">Japan (JPY ¥)</option>
+            <option value="KZT">Kazakhstan (KZT ₸)</option>
+            <option value="LAK">Laos (LAK ₭)</option>
+            <option value="MYR" selected>Malaysia (MYR RM)</option>
             <option value="MVR">Maldives (MVR Rf)</option>
             <option value="MUR">Mauritius (MUR Rs)</option>
-            <option value="KZT">Kazakhstan (KZT ₸)</option>
-            <option value="AUD">Australia (AUD A$)</option>
+            <option value="NPR">Nepal (NPR Rs)</option>
             <option value="NZD">New Zealand (NZD NZ$)</option>
+            <option value="SGD">Singapore (SGD S$)</option>
             <option value="ZAR">South Africa (ZAR R)</option>
+            <option value="LKR">Sri Lanka (LKR Rs)</option>
             <option value="CHF">Switzerland (CHF Fr)</option>
+            <option value="THB">Thailand (THB ฿)</option>
+            <option value="VND">Vietnam (VND ₫)</option>
           </select>
         </div>
       </div>
@@ -801,52 +801,52 @@
         <div class="conv-box">
           <input type="number" id="convAmountLeft" value="1" min="0" step="any" oninput="convertLeftToRight()" />
           <select id="convCurrencyLeft" onchange="convertLeftToRight()">
-            <option value="MYR" selected>MYR</option>
+            <option value="AUD">AUD</option>
+            <option value="CHF">CHF</option>
+            <option value="CNY">CNY</option>
+            <option value="IDR">IDR</option>
+            <option value="INR">INR</option>
             <option value="JPY">JPY</option>
+            <option value="KHR">KHR</option>
+            <option value="KZT">KZT</option>
+            <option value="LAK">LAK</option>
+            <option value="LKR">LKR</option>
+            <option value="MUR">MUR</option>
+            <option value="MVR">MVR</option>
+            <option value="MYR" selected>MYR</option>
+            <option value="NPR">NPR</option>
+            <option value="NZD">NZD</option>
             <option value="SGD">SGD</option>
             <option value="THB">THB</option>
-            <option value="LAK">LAK</option>
-            <option value="VND">VND</option>
-            <option value="KHR">KHR</option>
-            <option value="IDR">IDR</option>
-            <option value="CNY">CNY</option>
-            <option value="INR">INR</option>
-            <option value="NPR">NPR</option>
-            <option value="LKR">LKR</option>
-            <option value="MVR">MVR</option>
-            <option value="MUR">MUR</option>
-            <option value="KZT">KZT</option>
-            <option value="AUD">AUD</option>
-            <option value="NZD">NZD</option>
-            <option value="ZAR">ZAR</option>
-            <option value="CHF">CHF</option>
             <option value="USD">USD</option>
+            <option value="VND">VND</option>
+            <option value="ZAR">ZAR</option>
           </select>
         </div>
         <button class="swap-btn" type="button" onclick="swapConverterCurrencies()">⇄</button>
         <div class="conv-box">
           <input type="number" id="convAmountRight" value="1.00" min="0" step="any" oninput="convertRightToLeft()" />
           <select id="convCurrencyRight" onchange="convertLeftToRight()">
-            <option value="MYR" selected>MYR</option>
+            <option value="AUD">AUD</option>
+            <option value="CHF">CHF</option>
+            <option value="CNY">CNY</option>
+            <option value="IDR">IDR</option>
+            <option value="INR">INR</option>
             <option value="JPY">JPY</option>
+            <option value="KHR">KHR</option>
+            <option value="KZT">KZT</option>
+            <option value="LAK">LAK</option>
+            <option value="LKR">LKR</option>
+            <option value="MUR">MUR</option>
+            <option value="MVR">MVR</option>
+            <option value="MYR" selected>MYR</option>
+            <option value="NPR">NPR</option>
+            <option value="NZD">NZD</option>
             <option value="SGD">SGD</option>
             <option value="THB">THB</option>
-            <option value="LAK">LAK</option>
-            <option value="VND">VND</option>
-            <option value="KHR">KHR</option>
-            <option value="IDR">IDR</option>
-            <option value="CNY">CNY</option>
-            <option value="INR">INR</option>
-            <option value="NPR">NPR</option>
-            <option value="LKR">LKR</option>
-            <option value="MVR">MVR</option>
-            <option value="MUR">MUR</option>
-            <option value="KZT">KZT</option>
-            <option value="AUD">AUD</option>
-            <option value="NZD">NZD</option>
-            <option value="ZAR">ZAR</option>
-            <option value="CHF">CHF</option>
             <option value="USD">USD</option>
+            <option value="VND">VND</option>
+            <option value="ZAR">ZAR</option>
           </select>
         </div>
       </div>
@@ -861,7 +861,7 @@
       <div class="rate-grid">
         <div class="mini-field">
           <span id="lblLocalToMyr">1 MYR → RM</span>
-          <input type="number" id="localToMyrInput" step="0.000001" value="1.00" oninput="syncFromLocalRate(); syncBudgetFromLocal(); updateTable(); updateTotals(); convertLeftToRight(); manualSave();" />
+          <input type="number" id="localToMyrInput" step="0.000001" value="1.000000" oninput="syncFromLocalRate(); syncBudgetFromLocal(); updateTable(); updateTotals(); convertLeftToRight(); manualSave();" />
         </div>
         <div class="mini-field">
           <span id="lblMyrToLocal">1 MYR → RM</span>
@@ -908,7 +908,7 @@
     <!-- Expenses List -->
     <div class="card list-card">
       <div class="row-between">
-        <span id="expensesCardTitle">Expenses</span>
+        <span id="expensesCardTitle">Malaysia Expenses</span>
         <div class="list-header-right">
           <span id="itemCount">0</span>
           <button class="btn-clear-all" id="clearAllBtn" onclick="clearAllExpenses()" style="display:none;">Clear All</button>
@@ -1005,17 +1005,6 @@
   // COUNTRY & CURRENCY CONFIGURATION
   // ==========================================
   const COUNTRIES = {
-    MYR: {
-      name: "Malaysia",
-      code: "MYR",
-      symbol: "RM",
-      pdfSymbol: "RM ",
-      decimals: 2,
-      defaultMyrToLocal: 1,
-      tz: "Asia/Kuala_Lumpur",
-      tzAbbr: "MYT",
-      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#CC0001"/><rect y="43" width="900" height="43" fill="#FFFFFF"/><rect y="129" width="900" height="43" fill="#FFFFFF"/><rect y="214" width="900" height="43" fill="#FFFFFF"/><rect y="300" width="900" height="43" fill="#FFFFFF"/><rect y="386" width="900" height="43" fill="#FFFFFF"/><rect y="471" width="900" height="43" fill="#FFFFFF"/><rect y="557" width="900" height="43" fill="#FFFFFF"/><rect width="450" height="343" fill="#010066"/><circle cx="195" cy="171" r="105" fill="#FFCC00"/><circle cx="225" cy="171" r="90" fill="#010066"/><polygon points="315,105 330,150 375,150 338,175 352,220 315,193 278,220 292,175 255,150 300,150" fill="#FFCC00"/></svg>`
-    },
     JPY: {
       name: "Japan",
       code: "JPY",
@@ -1026,6 +1015,17 @@
       tz: "Asia/Tokyo",
       tzAbbr: "JST",
       flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#FFFFFF"/><circle cx="450" cy="300" r="180" fill="#BC002D"/></svg>`
+    },
+    MYR: {
+      name: "Malaysia",
+      code: "MYR",
+      symbol: "RM",
+      pdfSymbol: "RM ",
+      decimals: 2,
+      defaultMyrToLocal: 1,
+      tz: "Asia/Kuala_Lumpur",
+      tzAbbr: "MYT",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#CC0001"/><rect y="43" width="900" height="43" fill="#FFFFFF"/><rect y="129" width="900" height="43" fill="#FFFFFF"/><rect y="214" width="900" height="43" fill="#FFFFFF"/><rect y="300" width="900" height="43" fill="#FFFFFF"/><rect y="386" width="900" height="43" fill="#FFFFFF"/><rect y="471" width="900" height="43" fill="#FFFFFF"/><rect y="557" width="900" height="43" fill="#FFFFFF"/><rect width="450" height="343" fill="#010066"/><circle cx="195" cy="171" r="105" fill="#FFCC00"/><circle cx="225" cy="171" r="90" fill="#010066"/><polygon points="315,105 330,150 375,150 338,175 352,220 315,193 278,220 292,175 255,150 300,150" fill="#FFCC00"/></svg>`
     },
     SGD: {
       name: "Singapore",
@@ -1325,11 +1325,6 @@
       document.getElementById("localToMyrInput").value = (1 / defaultMyrToLoc).toFixed(6);
       document.getElementById("budgetInputLocal").value = 0;
       document.getElementById("budgetInputMYR").value = 0;
-    }
-
-    if (currentCode === "MYR") {
-      document.getElementById("localToMyrInput").value = "1.00";
-      document.getElementById("myrToLocalInput").value = "1.00";
     }
 
     clearInputs();
@@ -1769,13 +1764,11 @@
   }
 
   function getConversionRate() {
-    if (currentCode === "MYR") return 1;
     const rate = parseFloat(document.getElementById("localToMyrInput").value);
     return (!isNaN(rate) && rate > 0) ? rate : (1 / cfg().defaultMyrToLocal);
   }
 
   function getReverseRate() {
-    if (currentCode === "MYR") return 1;
     const rate = parseFloat(document.getElementById("myrToLocalInput").value);
     return (!isNaN(rate) && rate > 0) ? rate : cfg().defaultMyrToLocal;
   }
@@ -1805,10 +1798,7 @@
           myrRates.MYR = 1;
           localStorage.setItem("cachedMyrRates", JSON.stringify(myrRates));
 
-          if (currentCode === "MYR") {
-            document.getElementById("localToMyrInput").value = "1.00";
-            document.getElementById("myrToLocalInput").value = "1.00";
-          } else if (data.rates[currentCode]) {
+          if (data.rates[currentCode]) {
             const liveMyrToLoc = data.rates[currentCode];
             document.getElementById("localToMyrInput").value = (1 / liveMyrToLoc).toFixed(6);
             document.getElementById("myrToLocalInput").value = liveMyrToLoc.toFixed(2);
