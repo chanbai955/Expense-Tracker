@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Daily Expense Tracker (INR ↔ MYR)</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=5.0, user-scalable=yes">
+  <title>Travel Expense Tracker (Multi-Currency ↔ MYR)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#0f172a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,20 +20,26 @@
     }
 
     html, body {
+      width: 100%;
+      max-width: 100vw;
       min-height: 100%;
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: #f8fafc;
       color: #0f172a;
-      touch-action: pan-x pan-y pinch-zoom;
+      touch-action: pan-y;
     }
 
     .app {
+      width: 100%;
       max-width: 460px;
       min-height: 100dvh;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       background: #f8fafc;
+      overflow-x: hidden;
     }
 
     /* Sticky Top Zone */
@@ -41,6 +47,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
+      width: 100%;
       background: #f8fafc;
       padding: 8px 10px 6px;
       display: flex;
@@ -50,21 +57,25 @@
       flex-shrink: 0;
     }
 
-    /* 1. Header */
+    /* 1. Header with Country Dropdown */
     .header {
       background: #0f172a;
       color: #fff;
-      padding: 8px 12px;
+      padding: 8px 10px;
       border-radius: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
+      width: 100%;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
     }
 
     .flag {
@@ -73,18 +84,41 @@
       border-radius: 3px;
       overflow: hidden;
       flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.25);
     }
 
-    .brand h1 {
-      font-size: 14px;
+    .country-select-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .country-select {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 12px;
       font-weight: 700;
+      outline: none;
+      cursor: pointer;
+      width: 100%;
+      max-width: 175px;
+    }
+
+    .country-select option {
+      background: #0f172a;
+      color: #fff;
     }
 
     .clock {
       text-align: right;
-      font-size: 10px;
+      font-size: 9.5px;
       color: #cbd5e1;
       line-height: 1.25;
+      flex-shrink: 0;
     }
 
     .clock strong {
@@ -98,6 +132,7 @@
       border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 7px 10px;
+      width: 100%;
     }
 
     .row-between {
@@ -115,6 +150,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      width: 100%;
     }
 
     .conv-box {
@@ -147,6 +183,7 @@
       font-weight: 700;
       color: #2563eb;
       padding-left: 4px;
+      flex-shrink: 0;
     }
 
     .swap-btn {
@@ -161,32 +198,43 @@
       flex-shrink: 0;
     }
 
-    /* 3. Exchange Rate */
+    /* 3. Exchange Rate (Single Line) */
     .rate-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 6px;
+      width: 100%;
     }
 
     .mini-field {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 4px;
       background: #f1f5f9;
       border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 11px;
+      padding: 5px 7px;
+      font-size: 10px;
       font-weight: 600;
       color: #475569;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .mini-field span {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .mini-field input {
       border: none;
       background: transparent;
       outline: none;
-      width: 55%;
+      width: 100%;
+      flex: 1;
+      min-width: 0;
       text-align: right;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #0f172a;
     }
@@ -198,7 +246,7 @@
     .status.live { color: #16a34a; }
     .status.offline { color: #d97706; }
 
-    /* 4. Sticky Budget & Totals */
+    /* 4. Sticky Budget & Totals (Strict 50/50 Fit) */
     .budget-card {
       background: #2563eb;
       color: #fff;
@@ -207,23 +255,34 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      width: 100%;
+      overflow: hidden;
     }
 
     .budget-inputs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 6px;
+      width: 100%;
     }
 
     .b-box {
       background: rgba(255, 255, 255, 0.16);
       border-radius: 8px;
-      padding: 4px 8px;
+      padding: 5px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 4px;
       font-size: 10.5px;
       font-weight: 600;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .b-box span {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .b-box input {
@@ -231,19 +290,27 @@
       background: transparent;
       outline: none;
       color: #fff;
-      width: 58%;
+      width: 100%;
+      flex: 1;
+      min-width: 0;
       text-align: right;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
     }
 
     .totals-bar {
       display: flex;
       justify-content: space-between;
+      gap: 8px;
       background: rgba(15, 23, 42, 0.25);
       padding: 5px 8px;
       border-radius: 8px;
       font-size: 10.5px;
+      width: 100%;
+    }
+
+    .totals-bar > div {
+      min-width: 0;
     }
 
     .totals-bar.over {
@@ -252,12 +319,16 @@
 
     .totals-bar strong {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Scrollable Workspace */
     .workspace {
       flex: 1;
+      width: 100%;
       padding: 8px 10px 18px;
       display: flex;
       flex-direction: column;
@@ -268,6 +339,7 @@
     .add-bar {
       display: flex;
       gap: 6px;
+      width: 100%;
     }
 
     .add-bar input[type="text"] {
@@ -300,6 +372,7 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .btn-reset {
@@ -311,6 +384,7 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* Clean Expense List */
@@ -369,6 +443,7 @@
       font-size: 13px;
       font-weight: 600;
       flex: 1;
+      min-width: 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -378,6 +453,7 @@
       text-align: right;
       font-size: 12px;
       line-height: 1.2;
+      flex-shrink: 0;
     }
 
     .item-vals span {
@@ -389,6 +465,7 @@
     .item-btns {
       display: flex;
       gap: 4px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -501,7 +578,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
     }
 
     .modal-backdrop.open {
@@ -541,17 +618,18 @@
     }
 
     .modal-body {
-      padding: 12px;
+      padding: 10px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      width: 100%;
     }
 
     /* PDF Choice Buttons */
     .pdf-choice-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 10px;
     }
 
@@ -597,29 +675,46 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      width: 100%;
+      overflow: hidden;
     }
 
     .saved-file-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .saved-file-info {
+      flex: 1;
+      min-width: 0;
     }
 
     .saved-file-title {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .saved-file-meta {
-      font-size: 10.5px;
+      font-size: 10px;
       color: #64748b;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .saved-file-actions {
       display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
     }
 
     .mini-pill-btn {
@@ -627,25 +722,28 @@
       background: #fff;
       color: #0f172a;
       border-radius: 6px;
-      padding: 4px 8px;
+      padding: 4px 7px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .mini-pill-btn.danger {
       color: #dc2626;
       border-color: #fecaca;
+      background: #fef2f2;
     }
 
     .file-preview-box {
       background: #0f172a;
       color: #e2e8f0;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       padding: 8px;
       border-radius: 6px;
       white-space: pre-wrap;
+      word-break: break-word;
       display: none;
     }
 
@@ -659,35 +757,33 @@
 <div class="app">
   <!-- STICKY TOP -->
   <div class="sticky-top">
-    <!-- 1. Header -->
+    <!-- 1. Header with Single Flag + Country Pull-Down Menu -->
     <div class="header">
       <div class="brand">
-        <div class="flag" title="India">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="100%" height="100%">
-            <rect width="900" height="200" fill="#FF9933"/>
-            <rect y="200" width="900" height="200" fill="#FFFFFF"/>
-            <rect y="400" width="900" height="200" fill="#138808"/>
-            <g transform="translate(450,300)">
-              <circle r="90" fill="none" stroke="#000080" stroke-width="10"/>
-              <circle r="16" fill="#000080"/>
-              <g stroke="#000080" stroke-width="4">
-                <line y1="-90" y2="90"/>
-                <line y1="-90" y2="90" transform="rotate(15)"/>
-                <line y1="-90" y2="90" transform="rotate(30)"/>
-                <line y1="-90" y2="90" transform="rotate(45)"/>
-                <line y1="-90" y2="90" transform="rotate(60)"/>
-                <line y1="-90" y2="90" transform="rotate(75)"/>
-                <line y1="-90" y2="90" transform="rotate(90)"/>
-                <line y1="-90" y2="90" transform="rotate(105)"/>
-                <line y1="-90" y2="90" transform="rotate(120)"/>
-                <line y1="-90" y2="90" transform="rotate(135)"/>
-                <line y1="-90" y2="90" transform="rotate(150)"/>
-                <line y1="-90" y2="90" transform="rotate(165)"/>
-              </g>
-            </g>
-          </svg>
+        <div class="flag" id="flagContainer"></div>
+        <div class="country-select-wrap">
+          <select id="countrySelector" class="country-select" onchange="switchCountry(this.value)">
+            <option value="MYR">Malaysia (MYR RM)</option>
+            <option value="JPY">Japan (JPY ¥)</option>
+            <option value="SGD">Singapore (SGD S$)</option>
+            <option value="THB">Thailand (THB ฿)</option>
+            <option value="LAK">Laos (LAK ₭)</option>
+            <option value="VND">Vietnam (VND ₫)</option>
+            <option value="KHR">Cambodia (KHR ៛)</option>
+            <option value="IDR">Indonesia (IDR Rp)</option>
+            <option value="CNY">China (CNY ¥)</option>
+            <option value="INR">India (INR ₹)</option>
+            <option value="NPR">Nepal (NPR Rs)</option>
+            <option value="LKR">Sri Lanka (LKR Rs)</option>
+            <option value="MVR">Maldives (MVR Rf)</option>
+            <option value="MUR">Mauritius (MUR Rs)</option>
+            <option value="KZT">Kazakhstan (KZT ₸)</option>
+            <option value="AUD">Australia (AUD A$)</option>
+            <option value="NZD">New Zealand (NZD NZ$)</option>
+            <option value="ZAR">South Africa (ZAR R)</option>
+            <option value="CHF">Switzerland (CHF Fr)</option>
+          </select>
         </div>
-        <h1>Expense Tracker</h1>
       </div>
       <div class="clock">
         <span id="dateDisplay">--</span>
@@ -699,44 +795,64 @@
     <div class="card">
       <div class="row-between">
         <span>Converter</span>
-        <span id="quickConverterRateInfo" style="color:#2563eb;">1 MYR = 22.19 INR</span>
+        <span id="quickConverterRateInfo" style="color:#2563eb;">1 MYR = 1.0000 MYR</span>
       </div>
       <div class="conv-row">
         <div class="conv-box">
           <input type="number" id="convAmountLeft" value="1" min="0" step="any" oninput="convertLeftToRight()" />
           <select id="convCurrencyLeft" onchange="convertLeftToRight()">
             <option value="MYR" selected>MYR</option>
-            <option value="INR">INR</option>
-            <option value="USD">USD</option>
-            <option value="SGD">SGD</option>
-            <option value="EUR">EUR</option>
-            <option value="GBP">GBP</option>
-            <option value="THB">THB</option>
-            <option value="IDR">IDR</option>
             <option value="JPY">JPY</option>
+            <option value="SGD">SGD</option>
+            <option value="THB">THB</option>
+            <option value="LAK">LAK</option>
+            <option value="VND">VND</option>
+            <option value="KHR">KHR</option>
+            <option value="IDR">IDR</option>
+            <option value="CNY">CNY</option>
+            <option value="INR">INR</option>
+            <option value="NPR">NPR</option>
+            <option value="LKR">LKR</option>
+            <option value="MVR">MVR</option>
+            <option value="MUR">MUR</option>
+            <option value="KZT">KZT</option>
             <option value="AUD">AUD</option>
+            <option value="NZD">NZD</option>
+            <option value="ZAR">ZAR</option>
+            <option value="CHF">CHF</option>
+            <option value="USD">USD</option>
           </select>
         </div>
         <button class="swap-btn" type="button" onclick="swapConverterCurrencies()">⇄</button>
         <div class="conv-box">
-          <input type="number" id="convAmountRight" value="22.19" min="0" step="any" oninput="convertRightToLeft()" />
+          <input type="number" id="convAmountRight" value="1.00" min="0" step="any" oninput="convertRightToLeft()" />
           <select id="convCurrencyRight" onchange="convertLeftToRight()">
-            <option value="MYR">MYR</option>
-            <option value="INR" selected>INR</option>
-            <option value="USD">USD</option>
-            <option value="SGD">SGD</option>
-            <option value="EUR">EUR</option>
-            <option value="GBP">GBP</option>
-            <option value="THB">THB</option>
-            <option value="IDR">IDR</option>
+            <option value="MYR" selected>MYR</option>
             <option value="JPY">JPY</option>
+            <option value="SGD">SGD</option>
+            <option value="THB">THB</option>
+            <option value="LAK">LAK</option>
+            <option value="VND">VND</option>
+            <option value="KHR">KHR</option>
+            <option value="IDR">IDR</option>
+            <option value="CNY">CNY</option>
+            <option value="INR">INR</option>
+            <option value="NPR">NPR</option>
+            <option value="LKR">LKR</option>
+            <option value="MVR">MVR</option>
+            <option value="MUR">MUR</option>
+            <option value="KZT">KZT</option>
             <option value="AUD">AUD</option>
+            <option value="NZD">NZD</option>
+            <option value="ZAR">ZAR</option>
+            <option value="CHF">CHF</option>
+            <option value="USD">USD</option>
           </select>
         </div>
       </div>
     </div>
 
-    <!-- 3. Exchange Rate -->
+    <!-- 3. Exchange Rate (Single Line) -->
     <div class="card">
       <div class="row-between">
         <span>Rate</span>
@@ -744,12 +860,12 @@
       </div>
       <div class="rate-grid">
         <div class="mini-field">
-          <span>1 INR → RM</span>
-          <input type="number" id="inrToMyrInput" step="0.0001" value="0.0451" oninput="syncFromInrRate(); syncBudgetFromINR(); updateTable(); updateTotals(); convertLeftToRight(); manualSave();" />
+          <span id="lblLocalToMyr">1 MYR → RM</span>
+          <input type="number" id="localToMyrInput" step="0.000001" value="1.00" oninput="syncFromLocalRate(); syncBudgetFromLocal(); updateTable(); updateTotals(); convertLeftToRight(); manualSave();" />
         </div>
         <div class="mini-field">
-          <span>1 MYR → ₹</span>
-          <input type="number" id="myrToInrInput" step="0.01" value="22.19" oninput="syncFromMyrRate(); syncBudgetFromINR(); updateTable(); updateTotals(); convertLeftToRight(); manualSave();" />
+          <span id="lblMyrToLocal">1 MYR → RM</span>
+          <input type="number" id="myrToLocalInput" step="0.01" value="1.00" oninput="syncFromMyrRate(); syncBudgetFromLocal(); updateTable(); updateTotals(); convertLeftToRight(); manualSave();" />
         </div>
       </div>
     </div>
@@ -758,8 +874,8 @@
     <div class="budget-card">
       <div class="budget-inputs">
         <div class="b-box">
-          <span>Budget ₹</span>
-          <input type="number" id="budgetInputINR" placeholder="0" value="0" oninput="syncBudgetFromINR(); updateTotals(); manualSave();" />
+          <span id="lblBudgetLocal">Budget RM</span>
+          <input type="number" id="budgetInputLocal" placeholder="0" value="0" oninput="syncBudgetFromLocal(); updateTotals(); manualSave();" />
         </div>
         <div class="b-box">
           <span>Budget RM</span>
@@ -769,11 +885,11 @@
       <div class="totals-bar" id="budgetDisplayWrapper">
         <div>
           Spent
-          <strong>₹<span id="totalINR">0.00</span> (RM<span id="totalMYR">0.00</span>)</strong>
+          <strong><span id="totalLocalDisplay">RM0.00</span> (RM<span id="totalMYR">0.00</span>)</strong>
         </div>
         <div style="text-align:right;">
           Remaining
-          <strong>₹<span id="remainingBudgetINR">0.00</span> (RM<span id="remainingBudgetMYR">0.00</span>)</strong>
+          <strong><span id="remLocalDisplay">RM0.00</span> (RM<span id="remainingBudgetMYR">0.00</span>)</strong>
         </div>
       </div>
     </div>
@@ -784,7 +900,7 @@
     <!-- Add Expense -->
     <div class="add-bar">
       <input type="text" id="category" placeholder="Item" />
-      <input type="number" id="amount" placeholder="₹ INR" />
+      <input type="number" id="amount" placeholder="RM MYR" />
       <button class="btn-add" id="addBtn" onclick="addExpense()">Add</button>
       <button class="btn-reset" onclick="clearTotals()">Reset</button>
     </div>
@@ -792,7 +908,7 @@
     <!-- Expenses List -->
     <div class="card list-card">
       <div class="row-between">
-        <span>Expenses</span>
+        <span id="expensesCardTitle">Expenses</span>
         <div class="list-header-right">
           <span id="itemCount">0</span>
           <button class="btn-clear-all" id="clearAllBtn" onclick="clearAllExpenses()" style="display:none;">Clear All</button>
@@ -885,26 +1001,266 @@
 </div>
 
 <script>
-  const OFFLINE_INR_TO_MYR = 0.0451;
-  const OFFLINE_MYR_TO_INR = 22.19;
+  // ==========================================
+  // COUNTRY & CURRENCY CONFIGURATION
+  // ==========================================
+  const COUNTRIES = {
+    MYR: {
+      name: "Malaysia",
+      code: "MYR",
+      symbol: "RM",
+      pdfSymbol: "RM ",
+      decimals: 2,
+      defaultMyrToLocal: 1,
+      tz: "Asia/Kuala_Lumpur",
+      tzAbbr: "MYT",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#CC0001"/><rect y="43" width="900" height="43" fill="#FFFFFF"/><rect y="129" width="900" height="43" fill="#FFFFFF"/><rect y="214" width="900" height="43" fill="#FFFFFF"/><rect y="300" width="900" height="43" fill="#FFFFFF"/><rect y="386" width="900" height="43" fill="#FFFFFF"/><rect y="471" width="900" height="43" fill="#FFFFFF"/><rect y="557" width="900" height="43" fill="#FFFFFF"/><rect width="450" height="343" fill="#010066"/><circle cx="195" cy="171" r="105" fill="#FFCC00"/><circle cx="225" cy="171" r="90" fill="#010066"/><polygon points="315,105 330,150 375,150 338,175 352,220 315,193 278,220 292,175 255,150 300,150" fill="#FFCC00"/></svg>`
+    },
+    JPY: {
+      name: "Japan",
+      code: "JPY",
+      symbol: "¥",
+      pdfSymbol: "JPY ",
+      decimals: 0,
+      defaultMyrToLocal: 34.50,
+      tz: "Asia/Tokyo",
+      tzAbbr: "JST",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#FFFFFF"/><circle cx="450" cy="300" r="180" fill="#BC002D"/></svg>`
+    },
+    SGD: {
+      name: "Singapore",
+      code: "SGD",
+      symbol: "S$",
+      pdfSymbol: "SGD ",
+      decimals: 2,
+      defaultMyrToLocal: 0.30,
+      tz: "Asia/Singapore",
+      tzAbbr: "SGT",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="300" fill="#EF3340"/><rect y="300" width="900" height="300" fill="#FFFFFF"/><circle cx="220" cy="150" r="95" fill="#FFFFFF"/><circle cx="255" cy="150" r="95" fill="#EF3340"/><circle cx="290" cy="115" r="16" fill="#FFFFFF"/><circle cx="325" cy="145" r="16" fill="#FFFFFF"/><circle cx="310" cy="185" r="16" fill="#FFFFFF"/><circle cx="268" cy="185" r="16" fill="#FFFFFF"/><circle cx="255" cy="145" r="16" fill="#FFFFFF"/></svg>`
+    },
+    THB: {
+      name: "Thailand",
+      code: "THB",
+      symbol: "฿",
+      pdfSymbol: "THB ",
+      decimals: 2,
+      defaultMyrToLocal: 8.13,
+      tz: "Asia/Bangkok",
+      tzAbbr: "ICT",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#A51931"/><rect y="100" width="900" height="400" fill="#F4F5F8"/><rect y="200" width="900" height="200" fill="#2D2A4A"/></svg>`
+    },
+    LAK: {
+      name: "Laos",
+      code: "LAK",
+      symbol: "₭",
+      pdfSymbol: "LAK ",
+      decimals: 0,
+      defaultMyrToLocal: 4950.00,
+      tz: "Asia/Vientiane",
+      tzAbbr: "ICT",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#CE1126"/><rect y="150" width="900" height="300" fill="#002868"/><circle cx="450" cy="300" r="115" fill="#FFFFFF"/></svg>`
+    },
+    VND: {
+      name: "Vietnam",
+      code: "VND",
+      symbol: "₫",
+      pdfSymbol: "VND ",
+      decimals: 0,
+      defaultMyrToLocal: 5720.00,
+      tz: "Asia/Ho_Chi_Minh",
+      tzAbbr: "ICT",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#DA251D"/><polygon points="450,135 495,270 638,270 522,355 566,490 450,405 334,490 378,355 262,270 405,270" fill="#FFFF00"/></svg>`
+    },
+    KHR: {
+      name: "Cambodia",
+      code: "KHR",
+      symbol: "៛",
+      pdfSymbol: "KHR ",
+      decimals: 0,
+      defaultMyrToLocal: 915.00,
+      tz: "Asia/Phnom_Penh",
+      tzAbbr: "ICT",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#032EA1"/><rect y="150" width="900" height="300" fill="#E00025"/><polygon points="340,380 340,290 385,290 385,250 425,250 450,205 475,250 515,250 515,290 560,290 560,380" fill="#FFFFFF"/></svg>`
+    },
+    IDR: {
+      name: "Indonesia",
+      code: "IDR",
+      symbol: "Rp",
+      pdfSymbol: "IDR ",
+      decimals: 0,
+      defaultMyrToLocal: 3580.00,
+      tz: "Asia/Jakarta",
+      tzAbbr: "WIB",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="300" fill="#FF0000"/><rect y="300" width="900" height="300" fill="#FFFFFF"/></svg>`
+    },
+    CNY: {
+      name: "China",
+      code: "CNY",
+      symbol: "¥",
+      pdfSymbol: "CNY ",
+      decimals: 2,
+      defaultMyrToLocal: 1.63,
+      tz: "Asia/Shanghai",
+      tzAbbr: "CST",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#DE2910"/><polygon points="150,75 170,135 235,135 182,172 202,232 150,195 98,232 118,172 65,135 130,135" fill="#FFDE00"/></svg>`
+    },
+    INR: {
+      name: "India",
+      code: "INR",
+      symbol: "₹",
+      pdfSymbol: "INR ",
+      decimals: 2,
+      defaultMyrToLocal: 22.19,
+      tz: "Asia/Kolkata",
+      tzAbbr: "IST",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="200" fill="#FF9933"/><rect y="200" width="900" height="200" fill="#FFFFFF"/><rect y="400" width="900" height="200" fill="#138808"/><circle cx="450" cy="300" r="85" fill="none" stroke="#000080" stroke-width="14"/><circle cx="450" cy="300" r="20" fill="#000080"/></svg>`
+    },
+    NPR: {
+      name: "Nepal",
+      code: "NPR",
+      symbol: "Rs",
+      pdfSymbol: "NPR ",
+      decimals: 2,
+      defaultMyrToLocal: 35.50,
+      tz: "Asia/Kathmandu",
+      tzAbbr: "NPT",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#003893"/><polygon points="150,40 720,300 340,300 760,560 150,560" fill="#DC143C" stroke="#FFFFFF" stroke-width="24"/></svg>`
+    },
+    LKR: {
+      name: "Sri Lanka",
+      code: "LKR",
+      symbol: "Rs",
+      pdfSymbol: "LKR ",
+      decimals: 2,
+      defaultMyrToLocal: 66.50,
+      tz: "Asia/Colombo",
+      tzAbbr: "IST",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#FFBE29"/><rect x="40" y="40" width="220" height="520" fill="#00534E"/><rect x="150" y="40" width="110" height="520" fill="#EB7400"/><rect x="300" y="40" width="560" height="520" fill="#8D153A"/><circle cx="580" cy="300" r="110" fill="#FFBE29"/></svg>`
+    },
+    MVR: {
+      name: "Maldives",
+      code: "MVR",
+      symbol: "Rf",
+      pdfSymbol: "MVR ",
+      decimals: 2,
+      defaultMyrToLocal: 3.48,
+      tz: "Indian/Maldives",
+      tzAbbr: "MVT",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#D21034"/><rect x="150" y="150" width="600" height="300" fill="#007E3A"/><circle cx="480" cy="300" r="95" fill="#FFFFFF"/><circle cx="515" cy="300" r="95" fill="#007E3A"/></svg>`
+    },
+    MUR: {
+      name: "Mauritius",
+      code: "MUR",
+      symbol: "Rs",
+      pdfSymbol: "MUR ",
+      decimals: 2,
+      defaultMyrToLocal: 10.45,
+      tz: "Indian/Mauritius",
+      tzAbbr: "MUT",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="150" fill="#EA2839"/><rect y="150" width="900" height="150" fill="#1A206D"/><rect y="300" width="900" height="150" fill="#FFD500"/><rect y="450" width="900" height="150" fill="#00A551"/></svg>`
+    },
+    KZT: {
+      name: "Kazakhstan",
+      code: "KZT",
+      symbol: "₸",
+      pdfSymbol: "KZT ",
+      decimals: 2,
+      defaultMyrToLocal: 112.50,
+      tz: "Asia/Almaty",
+      tzAbbr: "ALMT",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#00AFCA"/><circle cx="450" cy="270" r="110" fill="#FEC50C"/><path d="M270,400 Q450,470 630,400 Q450,430 270,400 Z" fill="#FEC50C"/></svg>`
+    },
+    AUD: {
+      name: "Australia",
+      code: "AUD",
+      symbol: "A$",
+      pdfSymbol: "AUD ",
+      decimals: 2,
+      defaultMyrToLocal: 0.35,
+      tz: "Australia/Sydney",
+      tzAbbr: "AEST",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#00008B"/><rect width="450" height="300" fill="#00008B"/><path d="M0,0 L450,300 M450,0 L0,300" stroke="#FFFFFF" stroke-width="50"/><path d="M225,0 V300 M0,150 H450" stroke="#FFFFFF" stroke-width="85"/><path d="M225,0 V300 M0,150 H450" stroke="#FF0000" stroke-width="50"/><polygon points="225,380 245,435 305,435 255,470 275,525 225,490 175,525 195,470 145,435 205,435" fill="#FFFFFF"/><circle cx="675" cy="140" r="24" fill="#FFFFFF"/><circle cx="580" cy="260" r="24" fill="#FFFFFF"/><circle cx="770" cy="240" r="24" fill="#FFFFFF"/><circle cx="675" cy="450" r="24" fill="#FFFFFF"/></svg>`
+    },
+    NZD: {
+      name: "New Zealand",
+      code: "NZD",
+      symbol: "NZ$",
+      pdfSymbol: "NZD ",
+      decimals: 2,
+      defaultMyrToLocal: 0.38,
+      tz: "Pacific/Auckland",
+      tzAbbr: "NZST",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#00247D"/><path d="M0,0 L450,300 M450,0 L0,300" stroke="#FFFFFF" stroke-width="50"/><path d="M225,0 V300 M0,150 H450" stroke="#FFFFFF" stroke-width="85"/><path d="M225,0 V300 M0,150 H450" stroke="#CC142B" stroke-width="50"/><circle cx="675" cy="130" r="26" fill="#CC142B" stroke="#FFFFFF" stroke-width="8"/><circle cx="580" cy="255" r="26" fill="#CC142B" stroke="#FFFFFF" stroke-width="8"/><circle cx="770" cy="235" r="26" fill="#CC142B" stroke="#FFFFFF" stroke-width="8"/><circle cx="675" cy="460" r="28" fill="#CC142B" stroke="#FFFFFF" stroke-width="8"/></svg>`
+    },
+    ZAR: {
+      name: "South Africa",
+      code: "ZAR",
+      symbol: "R",
+      pdfSymbol: "ZAR ",
+      decimals: 2,
+      defaultMyrToLocal: 4.10,
+      tz: "Africa/Johannesburg",
+      tzAbbr: "SAST",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="300" fill="#E03C31"/><rect y="300" width="900" height="300" fill="#001489"/><polygon points="0,0 450,300 0,600" fill="#000000"/><path d="M0,0 L450,300 H900 M0,600 L450,300" stroke="#FFFFFF" stroke-width="140" fill="none"/><path d="M0,0 L450,300 H900 M0,600 L450,300" stroke="#007749" stroke-width="95" fill="none"/><polygon points="0,95 310,300 0,505" fill="#000000" stroke="#FFB81C" stroke-width="35"/></svg>`
+    },
+    CHF: {
+      name: "Switzerland",
+      code: "CHF",
+      symbol: "Fr",
+      pdfSymbol: "CHF ",
+      decimals: 2,
+      defaultMyrToLocal: 0.20,
+      tz: "Europe/Zurich",
+      tzAbbr: "CET",
+      flagSvg: `<svg viewBox="0 0 900 600" width="100%" height="100%"><rect width="900" height="600" fill="#DA291C"/><rect x="390" y="135" width="120" height="330" fill="#FFFFFF"/><rect x="285" y="240" width="330" height="120" fill="#FFFFFF"/></svg>`
+    }
+  };
+
+  let currentCode = "MYR";
 
   let myrRates = {
     MYR: 1,
+    JPY: 34.50,
+    SGD: 0.30,
+    THB: 8.13,
+    LAK: 4950.00,
+    VND: 5720.00,
+    KHR: 915.00,
+    IDR: 3580.00,
+    CNY: 1.63,
     INR: 22.19,
-    USD: 0.225,
-    SGD: 0.302,
-    EUR: 0.208,
-    GBP: 0.177,
-    THB: 7.72,
-    IDR: 3580.0,
-    JPY: 34.5,
-    AUD: 0.345
+    NPR: 35.50,
+    LKR: 66.50,
+    MVR: 3.48,
+    MUR: 10.45,
+    KZT: 112.50,
+    AUD: 0.35,
+    NZD: 0.38,
+    ZAR: 4.10,
+    CHF: 0.20,
+    USD: 0.225
   };
 
-  let totalINR = 0;
+  let totalLocal = 0;
   let expenseList = [];
   let editIndex = null;
   let todayStr = "";
+
+  function cfg() {
+    return COUNTRIES[currentCode] || COUNTRIES.MYR;
+  }
+
+  function formatLocal(val) {
+    const d = cfg().decimals;
+    return Number(val || 0).toLocaleString('en-US', {
+      minimumFractionDigits: d,
+      maximumFractionDigits: d
+    });
+  }
+
+  function formatLocalPlain(val) {
+    return Number(val || 0).toFixed(cfg().decimals);
+  }
 
   function showToast(msg) {
     const el = document.getElementById("toastBanner");
@@ -930,6 +1286,60 @@
   }
 
   // ==========================================
+  // COUNTRY SWITCHING ENGINE
+  // ==========================================
+  async function switchCountry(newCode, skipSaveCurrent = false) {
+    if (!skipSaveCurrent) {
+      await manualSave();
+    }
+
+    currentCode = newCode;
+    localStorage.setItem("activeTravelCurrency", currentCode);
+    document.getElementById("countrySelector").value = currentCode;
+
+    const c = cfg();
+    document.getElementById("flagContainer").innerHTML = c.flagSvg;
+    document.getElementById("lblLocalToMyr").textContent = `1 ${c.code} → RM`;
+    document.getElementById("lblMyrToLocal").textContent = `1 MYR → ${c.symbol}`;
+    document.getElementById("lblBudgetLocal").textContent = `Budget ${c.symbol}`;
+    document.getElementById("amount").placeholder = `${c.symbol} ${c.code}`;
+    document.getElementById("expensesCardTitle").textContent = `${c.name} Expenses`;
+
+    document.getElementById("convCurrencyLeft").value = "MYR";
+    document.getElementById("convCurrencyRight").value = c.code;
+
+    const savedState = await loadStateFromIndexedDB(currentCode);
+    const defaultMyrToLoc = myrRates[c.code] || c.defaultMyrToLocal;
+
+    if (savedState) {
+      expenseList = Array.isArray(savedState.expenseList) ? savedState.expenseList : [];
+      const myrToLoc = savedState.myrToLocalRate || defaultMyrToLoc;
+      const locToMyr = savedState.localToMyrRate || (1 / myrToLoc);
+      document.getElementById("localToMyrInput").value = locToMyr.toFixed(6);
+      document.getElementById("myrToLocalInput").value = myrToLoc.toFixed(2);
+      document.getElementById("budgetInputLocal").value = savedState.budgetLocal !== undefined ? savedState.budgetLocal : 0;
+      document.getElementById("budgetInputMYR").value = savedState.budgetMYR !== undefined ? savedState.budgetMYR : 0;
+    } else {
+      expenseList = [];
+      document.getElementById("myrToLocalInput").value = defaultMyrToLoc.toFixed(2);
+      document.getElementById("localToMyrInput").value = (1 / defaultMyrToLoc).toFixed(6);
+      document.getElementById("budgetInputLocal").value = 0;
+      document.getElementById("budgetInputMYR").value = 0;
+    }
+
+    if (currentCode === "MYR") {
+      document.getElementById("localToMyrInput").value = "1.00";
+      document.getElementById("myrToLocalInput").value = "1.00";
+    }
+
+    clearInputs();
+    updateClockDisplays();
+    convertLeftToRight();
+    updateTable();
+    updateTotals();
+  }
+
+  // ==========================================
   // PDF CHOICE MODAL & GENERATOR
   // ==========================================
   function openPdfChoiceModal() {
@@ -940,34 +1350,25 @@
     document.getElementById("pdfChoiceModal").classList.remove("open");
   }
 
-  function buildPDFDocument(inrToMyr, myrToInr, budgetINR, budgetMYR, totalMYR) {
+  function buildPDFDocument(locToMyr, myrToLoc, budgetLoc, budgetMYR, totalMYR) {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit: "mm", format: "a4" });
+    const c = cfg();
 
-    // Header
     doc.setFillColor(15, 23, 42);
     doc.rect(0, 0, 210, 32, "F");
-
-    // India Flag Accent
-    doc.setFillColor(255, 153, 51);
-    doc.rect(14, 9, 12, 2.6, "F");
-    doc.setFillColor(255, 255, 255);
-    doc.rect(14, 11.6, 12, 2.6, "F");
-    doc.setFillColor(19, 136, 8);
-    doc.rect(14, 14.2, 12, 2.6, "F");
 
     doc.setTextColor(255, 255, 255);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(16);
-    doc.text("Daily Expense Report (India)", 30, 15);
+    doc.text(`Daily Expense Report (${c.name})`, 14, 15);
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(10);
     doc.setTextColor(148, 163, 184);
-    doc.text(`Date: ${todayStr}  |  Rate: 1 INR = ${inrToMyr.toFixed(4)} MYR (1 MYR = ${myrToInr.toFixed(2)} INR)`, 14, 24);
+    doc.text(`Date: ${todayStr}  |  Rate: 1 ${c.code} = ${locToMyr.toFixed(6)} MYR (1 MYR = ${myrToLoc.toFixed(2)} ${c.code})`, 14, 24);
 
-    // Budget & Totals Box
-    const remINR = budgetINR - totalINR;
+    const remLoc = budgetLoc - totalLocal;
     const remMYR = budgetMYR - totalMYR;
 
     doc.setFillColor(241, 245, 249);
@@ -981,16 +1382,15 @@
     doc.text("Remaining Budget", 145, 46);
 
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(11);
-    doc.text(`INR ${budgetINR.toFixed(2)} (RM ${budgetMYR.toFixed(2)})`, 20, 54);
+    doc.setFontSize(10.5);
+    doc.text(`${c.pdfSymbol}${formatLocalPlain(budgetLoc)} (RM ${budgetMYR.toFixed(2)})`, 20, 54);
     doc.setTextColor(37, 99, 235);
     doc.setFont("helvetica", "bold");
-    doc.text(`INR ${totalINR.toFixed(2)} (RM ${totalMYR.toFixed(2)})`, 85, 54);
+    doc.text(`${c.pdfSymbol}${formatLocalPlain(totalLocal)} (RM ${totalMYR.toFixed(2)})`, 85, 54);
 
-    doc.setTextColor(remINR < 0 ? 220 : 22, remINR < 0 ? 38 : 163, remINR < 0 ? 38 : 74);
-    doc.text(`INR ${remINR.toFixed(2)} (RM ${remMYR.toFixed(2)})`, 145, 54);
+    doc.setTextColor(remLoc < 0 ? 220 : 22, remLoc < 0 ? 38 : 163, remLoc < 0 ? 38 : 74);
+    doc.text(`${c.pdfSymbol}${formatLocalPlain(remLoc)} (RM ${remMYR.toFixed(2)})`, 145, 54);
 
-    // Table Header
     let y = 72;
     doc.setFillColor(37, 99, 235);
     doc.rect(14, y, 182, 9, "F");
@@ -999,7 +1399,7 @@
     doc.setFont("helvetica", "bold");
     doc.text("#", 18, y + 6);
     doc.text("Item Description", 28, y + 6);
-    doc.text("Amount (INR)", 135, y + 6, { align: "right" });
+    doc.text(`Amount (${c.code})`, 135, y + 6, { align: "right" });
     doc.text("Converted (MYR)", 190, y + 6, { align: "right" });
 
     y += 14;
@@ -1019,11 +1419,11 @@
           doc.setFillColor(248, 250, 252);
           doc.rect(14, y - 5, 182, 8, "F");
         }
-        const conv = item.amount * inrToMyr;
+        const conv = item.amount * locToMyr;
         doc.setTextColor(15, 23, 42);
         doc.text(String(idx + 1), 18, y);
         doc.text(String(item.category).substring(0, 45), 28, y);
-        doc.text(`INR ${item.amount.toFixed(2)}`, 135, y, { align: "right" });
+        doc.text(`${c.pdfSymbol}${formatLocalPlain(item.amount)}`, 135, y, { align: "right" });
         doc.text(`RM ${conv.toFixed(2)}`, 190, y, { align: "right" });
         y += 8;
       });
@@ -1036,7 +1436,7 @@
     doc.setFont("helvetica", "bold");
     doc.setFontSize(11);
     doc.text("TOTAL", 28, y);
-    doc.text(`INR ${totalINR.toFixed(2)}`, 135, y, { align: "right" });
+    doc.text(`${c.pdfSymbol}${formatLocalPlain(totalLocal)}`, 135, y, { align: "right" });
     doc.text(`RM ${totalMYR.toFixed(2)}`, 190, y, { align: "right" });
 
     return doc;
@@ -1044,31 +1444,30 @@
 
   async function executePdfAction(shareToWhatsApp) {
     closePdfChoiceModal();
-    manualSave();
+    await manualSave();
 
     if (!window.jspdf || !window.jspdf.jsPDF) {
       alert("PDF engine loading, please try again.");
       return;
     }
 
-    const inrToMyr = getConversionRate();
-    const myrToInr = getReverseRate();
-    const budgetINR = parseFloat(document.getElementById("budgetInputINR").value) || 0;
+    const c = cfg();
+    const locToMyr = getConversionRate();
+    const myrToLoc = getReverseRate();
+    const budgetLoc = parseFloat(document.getElementById("budgetInputLocal").value) || 0;
     const budgetMYR = parseFloat(document.getElementById("budgetInputMYR").value) || 0;
-    const totalMYR = totalINR * inrToMyr;
+    const totalMYR = totalLocal * locToMyr;
 
-    const doc = buildPDFDocument(inrToMyr, myrToInr, budgetINR, budgetMYR, totalMYR);
+    const doc = buildPDFDocument(locToMyr, myrToLoc, budgetLoc, budgetMYR, totalMYR);
     const pdfBase64 = doc.output("datauristring").split(",")[1];
     const timestamp = new Date().toTimeString().slice(0, 5).replace(":", "");
-    const fileName = `Expenses_${todayStr.replace(/ /g, "_")}_${timestamp}.pdf`;
+    const fileName = `${c.name.replace(/ /g, "_")}_Expenses_${todayStr.replace(/ /g, "_")}_${timestamp}.pdf`;
 
-    // 1. Native Android APK Bridge (handles both Phone Documents save & WhatsApp direct PDF share)
     if (window.AndroidNative && typeof window.AndroidNative.handlePdf === "function") {
       window.AndroidNative.handlePdf(fileName, pdfBase64, shareToWhatsApp);
       return;
     }
 
-    // 2. Browser / Web Share API fallback
     const byteChars = atob(pdfBase64);
     const byteNums = new Array(byteChars.length);
     for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
@@ -1094,11 +1493,11 @@
   }
 
   // ==========================================
-  // INDEXEDDB STORAGE ENGINE
+  // INDEXEDDB STORAGE ENGINE (Per-Country State + Saved Files)
   // ==========================================
-  const DB_NAME = "IndiaExpenseTrackerDB";
-  const DB_VERSION = 2;
-  const STATE_STORE = "trackerState";
+  const DB_NAME = "TravelExpenseTrackerMultiDB";
+  const DB_VERSION = 1;
+  const STATE_STORE = "countryStates";
   const FILES_STORE = "savedReports";
   let dbInstance = null;
 
@@ -1109,7 +1508,7 @@
       request.onupgradeneeded = (event) => {
         const db = event.target.result;
         if (!db.objectStoreNames.contains(STATE_STORE)) {
-          db.createObjectStore(STATE_STORE, { keyPath: "id" });
+          db.createObjectStore(STATE_STORE, { keyPath: "code" });
         }
         if (!db.objectStoreNames.contains(FILES_STORE)) {
           db.createObjectStore(FILES_STORE, { keyPath: "id", autoIncrement: true });
@@ -1123,12 +1522,12 @@
     });
   }
 
-  async function saveStateToIndexedDB(stateObj) {
+  async function saveStateToIndexedDB(code, stateObj) {
     try {
       const db = await openTrackerDB();
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STATE_STORE, "readwrite");
-        tx.objectStore(STATE_STORE).put({ id: "current", ...stateObj, updatedAt: Date.now() });
+        tx.objectStore(STATE_STORE).put({ code, ...stateObj, updatedAt: Date.now() });
         tx.oncomplete = () => resolve();
         tx.onerror = () => reject(tx.error);
       });
@@ -1137,12 +1536,12 @@
     }
   }
 
-  async function loadStateFromIndexedDB() {
+  async function loadStateFromIndexedDB(code) {
     try {
       const db = await openTrackerDB();
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STATE_STORE, "readonly");
-        const req = tx.objectStore(STATE_STORE).get("current");
+        const req = tx.objectStore(STATE_STORE).get(code);
         req.onsuccess = () => resolve(req.result || null);
         req.onerror = () => reject(req.error);
       });
@@ -1151,7 +1550,7 @@
     }
   }
 
-  async function saveReportFileToIndexedDB(fileName, content, totalInrVal, totalMyrVal) {
+  async function saveReportFileToIndexedDB(fileName, content, summaryLabel) {
     try {
       const db = await openTrackerDB();
       return new Promise((resolve, reject) => {
@@ -1160,8 +1559,7 @@
           fileName,
           content,
           dateStr: todayStr,
-          totalINR: totalInrVal,
-          totalMYR: totalMyrVal,
+          summaryLabel,
           createdAt: Date.now()
         });
         tx.oncomplete = () => {
@@ -1241,7 +1639,7 @@
 
     container.innerHTML = "";
     reports.forEach((rep) => {
-      const timeLabel = new Date(rep.createdAt).toLocaleTimeString('en-IN', {
+      const timeLabel = new Date(rep.createdAt).toLocaleTimeString('en-US', {
         hour: '2-digit',
         minute: '2-digit',
         hour12: true
@@ -1250,14 +1648,14 @@
       card.className = "saved-file-card";
       card.innerHTML = `
         <div class="saved-file-top">
-          <div>
+          <div class="saved-file-info">
             <div class="saved-file-title">${rep.fileName}</div>
-            <div class="saved-file-meta">${rep.dateStr} • ${timeLabel} • ₹${Number(rep.totalINR || 0).toFixed(2)}</div>
+            <div class="saved-file-meta">${rep.dateStr} • ${timeLabel} • ${rep.summaryLabel || ""}</div>
           </div>
           <div class="saved-file-actions">
             <button class="mini-pill-btn" onclick="togglePreview(${rep.id})">View</button>
-            <button class="mini-pill-btn" onclick="redownloadReport(${rep.id})">⬇️</button>
-            <button class="mini-pill-btn danger" onclick="deleteSavedReport(${rep.id})">🗑️</button>
+            <button class="mini-pill-btn" onclick="redownloadReport(${rep.id})" title="Save TXT to Phone">⬇️</button>
+            <button class="mini-pill-btn danger" onclick="deleteSavedReport(${rep.id})" title="Delete">🗑️</button>
           </div>
         </div>
         <div class="file-preview-box" id="preview-${rep.id}">${rep.content}</div>
@@ -1275,10 +1673,14 @@
     const reports = await getAllSavedReports();
     const found = reports.find(r => r.id === id);
     if (!found) return;
-    triggerBlobDownload(found.fileName, found.content);
+    triggerTxtSave(found.fileName, found.content);
   }
 
-  function triggerBlobDownload(fileName, content) {
+  function triggerTxtSave(fileName, content) {
+    if (window.AndroidNative && typeof window.AndroidNative.saveTxt === "function") {
+      window.AndroidNative.saveTxt(fileName, content);
+      return;
+    }
     const blob = new Blob([content], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -1286,31 +1688,32 @@
     a.download = fileName;
     a.click();
     URL.revokeObjectURL(url);
+    showToast(`Saved ${fileName}`);
   }
 
   // ==========================================
-  // CLOCK & CURRENCY LOGIC
+  // DYNAMIC LOCAL CLOCK & CURRENCY LOGIC
   // ==========================================
-  const indiaDateFormatter = new Intl.DateTimeFormat('en-IN', {
-    timeZone: 'Asia/Kolkata',
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric'
-  });
-
-  const indiaTimeFormatter = new Intl.DateTimeFormat('en-IN', {
-    timeZone: 'Asia/Kolkata',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: true
-  });
-  
   function updateClockDisplays() {
     const now = new Date();
-    todayStr = indiaDateFormatter.format(now);
+    const c = cfg();
+    todayStr = new Intl.DateTimeFormat('en-GB', {
+      timeZone: c.tz,
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    }).format(now);
+
+    const timeStr = new Intl.DateTimeFormat('en-US', {
+      timeZone: c.tz,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    }).format(now);
+
     document.getElementById("dateDisplay").textContent = todayStr;
-    document.getElementById("timeDisplay").textContent = indiaTimeFormatter.format(now);
+    document.getElementById("timeDisplay").textContent = `${timeStr} ${c.tzAbbr}`;
   }
   
   updateClockDisplays();
@@ -1318,7 +1721,7 @@
 
   function getRateFromMYR(currency) {
     if (currency === "MYR") return 1;
-    if (currency === "INR") return getReverseRate();
+    if (currency === currentCode) return getReverseRate();
     return myrRates[currency] || 1;
   }
 
@@ -1348,41 +1751,43 @@
     convertLeftToRight();
   }
 
-  function syncFromInrRate() {
-    const inrRate = parseFloat(document.getElementById("inrToMyrInput").value);
-    if (!isNaN(inrRate) && inrRate > 0) {
-      const reverse = (1 / inrRate).toFixed(2);
-      document.getElementById("myrToInrInput").value = reverse;
-      myrRates.INR = parseFloat(reverse);
+  function syncFromLocalRate() {
+    const locRate = parseFloat(document.getElementById("localToMyrInput").value);
+    if (!isNaN(locRate) && locRate > 0) {
+      const reverse = (1 / locRate).toFixed(2);
+      document.getElementById("myrToLocalInput").value = reverse;
+      myrRates[currentCode] = parseFloat(reverse);
     }
   }
 
   function syncFromMyrRate() {
-    const myrRate = parseFloat(document.getElementById("myrToInrInput").value);
+    const myrRate = parseFloat(document.getElementById("myrToLocalInput").value);
     if (!isNaN(myrRate) && myrRate > 0) {
-      document.getElementById("inrToMyrInput").value = (1 / myrRate).toFixed(4);
-      myrRates.INR = myrRate;
+      document.getElementById("localToMyrInput").value = (1 / myrRate).toFixed(6);
+      myrRates[currentCode] = myrRate;
     }
   }
 
   function getConversionRate() {
-    const rate = parseFloat(document.getElementById("inrToMyrInput").value);
-    return (!isNaN(rate) && rate > 0) ? rate : OFFLINE_INR_TO_MYR;
+    if (currentCode === "MYR") return 1;
+    const rate = parseFloat(document.getElementById("localToMyrInput").value);
+    return (!isNaN(rate) && rate > 0) ? rate : (1 / cfg().defaultMyrToLocal);
   }
 
   function getReverseRate() {
-    const rate = parseFloat(document.getElementById("myrToInrInput").value);
-    return (!isNaN(rate) && rate > 0) ? rate : OFFLINE_MYR_TO_INR;
+    if (currentCode === "MYR") return 1;
+    const rate = parseFloat(document.getElementById("myrToLocalInput").value);
+    return (!isNaN(rate) && rate > 0) ? rate : cfg().defaultMyrToLocal;
   }
 
-  function syncBudgetFromINR() {
-    const inrBudget = parseFloat(document.getElementById("budgetInputINR").value);
-    document.getElementById("budgetInputMYR").value = !isNaN(inrBudget) ? (inrBudget * getConversionRate()).toFixed(2) : "";
+  function syncBudgetFromLocal() {
+    const locBudget = parseFloat(document.getElementById("budgetInputLocal").value);
+    document.getElementById("budgetInputMYR").value = !isNaN(locBudget) ? (locBudget * getConversionRate()).toFixed(2) : "";
   }
 
   function syncBudgetFromMYR() {
     const myrBudget = parseFloat(document.getElementById("budgetInputMYR").value);
-    document.getElementById("budgetInputINR").value = !isNaN(myrBudget) ? (myrBudget * getReverseRate()).toFixed(2) : "";
+    document.getElementById("budgetInputLocal").value = !isNaN(myrBudget) ? (myrBudget * getReverseRate()).toFixed(cfg().decimals) : "";
   }
 
   function fetchLiveExchangeRate() {
@@ -1393,20 +1798,26 @@
         return res.json();
       })
       .then(data => {
-        if (data && data.rates && data.rates.INR) {
+        if (data && data.rates) {
           Object.keys(myrRates).forEach(code => {
             if (data.rates[code]) myrRates[code] = data.rates[code];
           });
           myrRates.MYR = 1;
+          localStorage.setItem("cachedMyrRates", JSON.stringify(myrRates));
 
-          const liveMyrToInr = data.rates.INR;
-          document.getElementById("inrToMyrInput").value = (1 / liveMyrToInr).toFixed(4);
-          document.getElementById("myrToInrInput").value = liveMyrToInr.toFixed(2);
+          if (currentCode === "MYR") {
+            document.getElementById("localToMyrInput").value = "1.00";
+            document.getElementById("myrToLocalInput").value = "1.00";
+          } else if (data.rates[currentCode]) {
+            const liveMyrToLoc = data.rates[currentCode];
+            document.getElementById("localToMyrInput").value = (1 / liveMyrToLoc).toFixed(6);
+            document.getElementById("myrToLocalInput").value = liveMyrToLoc.toFixed(2);
+          }
           
           statusEl.textContent = "● Live";
           statusEl.className = "status live";
 
-          syncBudgetFromINR();
+          syncBudgetFromLocal();
           convertLeftToRight();
           updateTable();
           updateTotals();
@@ -1451,7 +1862,7 @@
 
   function clearTotals() {
     expenseList = expenseList.map(item => ({ category: item.category, amount: 0 }));
-    totalINR = 0;
+    totalLocal = 0;
     updateTable();
     updateTotals();
     manualSave();
@@ -1461,7 +1872,7 @@
     if (expenseList.length === 0) return;
     if (!confirm("Delete all expense items?")) return;
     expenseList = [];
-    totalINR = 0;
+    totalLocal = 0;
     clearInputs();
     updateTable();
     updateTotals();
@@ -1473,6 +1884,7 @@
     const container = document.getElementById("expenseListContainer");
     const clearAllBtn = document.getElementById("clearAllBtn");
     const rate = getConversionRate();
+    const sym = cfg().symbol;
     document.getElementById("itemCount").textContent = expenseList.length;
 
     if (expenseList.length === 0) {
@@ -1490,7 +1902,7 @@
       row.innerHTML = `
         <div class="item-name">${item.category}</div>
         <div class="item-vals">
-          <strong>₹${item.amount.toFixed(2)}</strong>
+          <strong>${sym}${formatLocal(item.amount)}</strong>
           <span>RM${converted.toFixed(2)}</span>
         </div>
         <div class="item-btns">
@@ -1519,90 +1931,75 @@
 
   function updateTotals() {
     const rate = getConversionRate();
-    totalINR = expenseList.reduce((sum, item) => sum + item.amount, 0);
-    const totalMYR = totalINR * rate;
+    const sym = cfg().symbol;
+    totalLocal = expenseList.reduce((sum, item) => sum + item.amount, 0);
+    const totalMYR = totalLocal * rate;
     
-    document.getElementById("totalINR").textContent = totalINR.toFixed(2);
+    document.getElementById("totalLocalDisplay").textContent = `${sym}${formatLocal(totalLocal)}`;
     document.getElementById("totalMYR").textContent = totalMYR.toFixed(2);
 
-    const budgetINR = parseFloat(document.getElementById("budgetInputINR").value) || 0;
+    const budgetLoc = parseFloat(document.getElementById("budgetInputLocal").value) || 0;
     const budgetMYR = parseFloat(document.getElementById("budgetInputMYR").value) || 0;
-    const remINR = budgetINR - totalINR;
+    const remLoc = budgetLoc - totalLocal;
     const remMYR = budgetMYR - totalMYR;
     
-    document.getElementById("remainingBudgetINR").textContent = remINR.toFixed(2);
+    document.getElementById("remLocalDisplay").textContent = `${sym}${formatLocal(remLoc)}`;
     document.getElementById("remainingBudgetMYR").textContent = remMYR.toFixed(2);
-    document.getElementById("budgetDisplayWrapper").className = remINR < 0 ? "totals-bar over" : "totals-bar";
+    document.getElementById("budgetDisplayWrapper").className = remLoc < 0 ? "totals-bar over" : "totals-bar";
   }
 
   function manualSave() {
-    saveStateToIndexedDB({
+    return saveStateToIndexedDB(currentCode, {
       expenseList: expenseList,
-      inrToMyrRate: getConversionRate(),
-      myrToInrRate: getReverseRate(),
-      myrRates: myrRates,
-      budgetINR: document.getElementById("budgetInputINR").value,
+      localToMyrRate: getConversionRate(),
+      myrToLocalRate: getReverseRate(),
+      budgetLocal: document.getElementById("budgetInputLocal").value,
       budgetMYR: document.getElementById("budgetInputMYR").value
     });
   }
 
   async function saveAndDownloadReport() {
-    manualSave();
-    const inrToMyr = getConversionRate();
-    const myrToInr = getReverseRate();
-    const budgetINR = parseFloat(document.getElementById("budgetInputINR").value) || 0;
+    await manualSave();
+    const c = cfg();
+    const locToMyr = getConversionRate();
+    const myrToLoc = getReverseRate();
+    const budgetLoc = parseFloat(document.getElementById("budgetInputLocal").value) || 0;
     const budgetMYR = parseFloat(document.getElementById("budgetInputMYR").value) || 0;
-    const totalMYR = totalINR * inrToMyr;
+    const totalMYR = totalLocal * locToMyr;
     
-    let txt = `Expense Tracker (India) - ${todayStr}\n`;
-    txt += `Rate: 1 INR = ${inrToMyr.toFixed(4)} MYR | 1 MYR = ${myrToInr.toFixed(2)} INR\n`;
-    txt += `Budget: ₹${budgetINR.toFixed(2)} (RM${budgetMYR.toFixed(2)})\n\n`;
+    let txt = `Expense Tracker (${c.name}) - ${todayStr}\n`;
+    txt += `Rate: 1 ${c.code} = ${locToMyr.toFixed(6)} MYR | 1 MYR = ${myrToLoc.toFixed(2)} ${c.code}\n`;
+    txt += `Budget: ${c.symbol}${formatLocalPlain(budgetLoc)} (RM${budgetMYR.toFixed(2)})\n\n`;
 
     if (expenseList.length === 0) {
       txt += `(No items recorded)\n`;
     } else {
       expenseList.forEach(item => {
-        txt += `${item.category}: ₹${item.amount.toFixed(2)} (RM${(item.amount * inrToMyr).toFixed(2)})\n`;
+        txt += `${item.category}: ${c.symbol}${formatLocalPlain(item.amount)} (RM${(item.amount * locToMyr).toFixed(2)})\n`;
       });
     }
 
-    txt += `\nSpent: ₹${totalINR.toFixed(2)} (RM${totalMYR.toFixed(2)})\n`;
-    txt += `Remaining: ₹${(budgetINR - totalINR).toFixed(2)} (RM${(budgetMYR - totalMYR).toFixed(2)})\n`;
+    txt += `\nSpent: ${c.symbol}${formatLocalPlain(totalLocal)} (RM${totalMYR.toFixed(2)})\n`;
+    txt += `Remaining: ${c.symbol}${formatLocalPlain(budgetLoc - totalLocal)} (RM${(budgetMYR - totalMYR).toFixed(2)})\n`;
 
-    const fileName = `Expenses_${todayStr.replace(/ /g, "_")}.txt`;
-    await saveReportFileToIndexedDB(fileName, txt, totalINR, totalMYR);
-    triggerBlobDownload(fileName, txt);
-    showToast("Saved report");
+    const fileName = `${c.name.replace(/ /g, "_")}_Expenses_${todayStr.replace(/ /g, "_")}.txt`;
+    const summaryLabel = `${c.symbol}${formatLocal(totalLocal)} (RM${totalMYR.toFixed(2)})`;
+    await saveReportFileToIndexedDB(fileName, txt, summaryLabel);
+    triggerTxtSave(fileName, txt);
   }
 
   async function loadData() {
-    const savedState = await loadStateFromIndexedDB();
-
-    if (savedState) {
-      if (Array.isArray(savedState.expenseList)) expenseList = savedState.expenseList;
-      if (savedState.myrRates) myrRates = { ...myrRates, ...savedState.myrRates };
+    const cachedRates = localStorage.getItem("cachedMyrRates");
+    if (cachedRates) {
+      myrRates = { ...myrRates, ...JSON.parse(cachedRates) };
       myrRates.MYR = 1;
-
-      document.getElementById("inrToMyrInput").value = (savedState.inrToMyrRate || OFFLINE_INR_TO_MYR).toFixed(4);
-      document.getElementById("myrToInrInput").value = (savedState.myrToInrRate || OFFLINE_MYR_TO_INR).toFixed(2);
-
-      if (savedState.budgetINR !== undefined) {
-        document.getElementById("budgetInputINR").value = savedState.budgetINR;
-        if (savedState.budgetMYR !== undefined) {
-          document.getElementById("budgetInputMYR").value = savedState.budgetMYR;
-        } else {
-          syncBudgetFromINR();
-        }
-      }
-    } else {
-      document.getElementById("inrToMyrInput").value = OFFLINE_INR_TO_MYR.toFixed(4);
-      document.getElementById("myrToInrInput").value = OFFLINE_MYR_TO_INR.toFixed(2);
     }
 
+    const savedCurrency = localStorage.getItem("activeTravelCurrency");
+    const initialCode = (savedCurrency && COUNTRIES[savedCurrency]) ? savedCurrency : "MYR";
+
+    await switchCountry(initialCode, true);
     await updateSavedFilesBadge();
-    convertLeftToRight();
-    updateTable();
-    updateTotals();
     fetchLiveExchangeRate();
   }
 
