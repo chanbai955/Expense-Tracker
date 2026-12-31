@@ -126,6 +126,14 @@
       display: block;
     }
 
+    .clock .myt-time {
+      color: #fbbf24;
+      font-size: 9px;
+      font-weight: 600;
+      display: block;
+      margin-top: 1px;
+    }
+
     /* Simple Card */
     .card {
       background: #fff;
@@ -788,6 +796,7 @@
       <div class="clock">
         <span id="dateDisplay">--</span>
         <strong id="timeDisplay">--:--:--</strong>
+        <span class="myt-time" id="myTimeDisplay"></span>
       </div>
     </div>
 
@@ -1687,7 +1696,7 @@
   }
 
   // ==========================================
-  // DYNAMIC LOCAL CLOCK & CURRENCY LOGIC
+  // DYNAMIC LOCAL CLOCK & MALAYSIAN TIME LOGIC
   // ==========================================
   function updateClockDisplays() {
     const now = new Date();
@@ -1709,6 +1718,20 @@
 
     document.getElementById("dateDisplay").textContent = todayStr;
     document.getElementById("timeDisplay").textContent = `${timeStr} ${c.tzAbbr}`;
+
+    const myEl = document.getElementById("myTimeDisplay");
+    if (currentCode === "MYR") {
+      myEl.style.display = "none";
+    } else {
+      const myTimeStr = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Kuala_Lumpur',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      }).format(now);
+      myEl.textContent = `MY: ${myTimeStr} MYT`;
+      myEl.style.display = "block";
+    }
   }
   
   updateClockDisplays();
